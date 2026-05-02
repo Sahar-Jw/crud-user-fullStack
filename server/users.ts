@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 
 export async function getUsers(){
     try{
-        const results = await db.select().from(usersTable);
+        const results = await db().select().from(usersTable);
         return results.map(u => ({ id: u.id, username: u.username, email: u.email, createdAt: u.createdAt, updatedAt: u.updatedAt }));
     }
     catch(error){
@@ -16,7 +16,7 @@ export async function getUsers(){
 
 export async function createUser(usertable : {username: string; email: string; password?: string} ){
     try{
-        await db.insert(usersTable).values(usertable);
+        await db().insert(usersTable).values(usertable);
         return { success: true };
     }
     catch(error: any){
@@ -31,7 +31,7 @@ export async function createUser(usertable : {username: string; email: string; p
 
 export async function updateUser(id :string, usertable : {username: string; email: string}){
     try{
-        await db.update(usersTable).set(usertable).where(eq(usersTable.id, id));
+        await db().update(usersTable).set(usertable).where(eq(usersTable.id, id));
         return { success: true };
     }
     catch(error: any){
@@ -46,7 +46,7 @@ export async function updateUser(id :string, usertable : {username: string; emai
 
 export async function deleteUser(id:string){
     try{
-        await db.delete(usersTable).where(eq(usersTable.id,id));
+        await db().delete(usersTable).where(eq(usersTable.id,id));
         return { success: true };
     }
     catch(error){
