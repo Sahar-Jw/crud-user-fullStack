@@ -3,6 +3,8 @@ import UsersTable from "@/components/userTable";
 import { UserPlus } from "lucide-react";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   return (
     <div className="flex flex-col gap-4 max-w-7xl mx-auto p-4 md:p-24">
